@@ -1,0 +1,230 @@
+================================================================================
+  INTERVIEW PREP WEBSITE - GETTING STARTED
+================================================================================
+
+Location: /sessions/gifted-eloquent-turing/interview-prep-website/
+
+================================================================================
+  STEP 1: INSTALL DEPENDENCIES (1 minute)
+================================================================================
+
+  $ npm install
+
+  This installs all dependencies from package.json:
+  - Next.js, React, TypeScript
+  - Anthropic SDK
+  - Tailwind CSS, PostCSS
+  - Lucide icons
+
+================================================================================
+  STEP 2: SET UP ENVIRONMENT (1 minute)
+================================================================================
+
+  $ cp .env.example .env.local
+
+  Then edit .env.local and add your Anthropic API key:
+
+  ANTHROPIC_API_KEY=sk-ant-...
+  NEXT_PUBLIC_API_URL=http://localhost:3000
+
+  Get your key from: https://console.anthropic.com
+
+================================================================================
+  STEP 3: START DEVELOPMENT SERVER (1 minute)
+================================================================================
+
+  $ npm run dev
+
+  The server will start at http://localhost:3000
+
+  Open your browser and you should see the Interview Prep home screen.
+
+================================================================================
+  STEP 4: TEST THE FULL FLOW (5-10 minutes)
+================================================================================
+
+  1. Enter Interview Details:
+     - Company: "Anthropic" (or any company)
+     - Role: "Product Manager" (or any role)
+     - Stage: "Final Round" (or any stage)
+
+  2. Choose Prep Mode:
+     - Quick: 10-minute lightning prep
+     - Deep: Comprehensive coaching
+
+  3. Click "Generate Interview Prep"
+     - Page shows loading animation
+     - Claude AI generates personalized prep
+
+  4. Review Your Prep Document:
+     - 90-Second Intro tab: Your opening script
+     - Power Stories tab: Recommended stories with coaching
+     - Your Questions tab: Company-specific research questions
+     - Watch For tab: Red flags and tactical advice
+
+  5. Start Mock Interview:
+     - Click "Start Mock Interview" button
+     - Answer 6 standard interview questions
+     - Get real-time AI coaching on each answer
+
+  6. View Final Debrief:
+     - Overall patterns and themes
+     - Question-by-question feedback
+     - Personalized next steps
+     - Reset to start new prep
+
+================================================================================
+  COMMON COMMANDS
+================================================================================
+
+  npm run dev          Start development server
+  npm run build        Build for production
+  npm start            Start production server
+  npm run type-check   Check TypeScript types
+  npm run lint         Run ESLint
+
+================================================================================
+  PROJECT STRUCTURE AT A GLANCE
+================================================================================
+
+  src/
+  ├── app/
+  │   ├── page.tsx                  Main app (state router)
+  │   ├── layout.tsx                Root layout
+  │   ├── globals.css               Global styles
+  │   └── api/
+  │       ├── generate-prep/        AI prep generation
+  │       └── mock-interview/       Interview feedback
+  ├── components/
+  │   ├── InputScreen.tsx           Interview details form
+  │   ├── LoadingScreen.tsx         Progress animation
+  │   ├── PrepDocView.tsx           Prep document viewer
+  │   ├── MockQAView.tsx            Q&A practice
+  │   ├── FeedbackView.tsx          Debrief dashboard
+  │   └── ui/                       Reusable components
+  ├── hooks/
+  │   └── useInterviewPrep.ts       State management
+  └── lib/
+      ├── anthropic.ts             Claude API client
+      ├── prompts.ts               System prompts
+      └── types.ts                 TypeScript types
+
+================================================================================
+  KEY FILES TO KNOW
+================================================================================
+
+  For Claude Integration:
+    - src/lib/anthropic.ts       (Claude API calls)
+    - src/lib/prompts.ts         (Coaching principles)
+    - src/app/api/generate-prep  (Prep generation)
+    - src/app/api/mock-interview (Feedback generation)
+
+  For UI Customization:
+    - tailwind.config.ts         (Colors & theme)
+    - src/app/globals.css        (Global styles)
+    - src/components/            (React components)
+
+  For State Management:
+    - src/hooks/useInterviewPrep.ts
+    - src/app/page.tsx           (Main router)
+
+================================================================================
+  TROUBLESHOOTING
+================================================================================
+
+  Problem: "ANTHROPIC_API_KEY is not set"
+  Solution: Make sure .env.local exists and has your API key
+            $ cat .env.local  (verify it's there)
+
+  Problem: "Module not found" errors
+  Solution: Delete node_modules and reinstall
+            $ rm -rf node_modules package-lock.json
+            $ npm install
+
+  Problem: Styles not loading
+  Solution: Clear Next.js cache
+            $ rm -rf .next
+            $ npm run dev
+
+  Problem: Port 3000 already in use
+  Solution: Kill process or use different port
+            $ npm run dev -- -p 3001
+
+  Problem: TypeScript errors
+  Solution: Run type check to see all errors
+            $ npm run type-check
+
+================================================================================
+  DEVELOPMENT TIPS
+================================================================================
+
+  • Edit components in src/components/ directly
+  • Changes hot-reload automatically
+  • Check browser DevTools Console for errors
+  • API calls shown in Network tab
+  • No need to restart server for code changes
+
+================================================================================
+  CUSTOMIZATION QUICK TIPS
+================================================================================
+
+  Change Colors:
+    Edit: tailwind.config.ts
+    Look for: primary (#6366f1), accent (#a78bfa)
+
+  Change Interview Questions:
+    Edit: src/components/MockQAView.tsx
+    Look for: MOCK_QUESTIONS array
+
+  Change Coaching Principles:
+    Edit: src/lib/prompts.ts
+    Look for: GENERATE_PREP_SYSTEM_PROMPT
+
+  Change Form Fields:
+    Edit: src/components/InputScreen.tsx
+
+================================================================================
+  DOCUMENTATION FILES
+================================================================================
+
+  README.md               Complete feature documentation
+  QUICKSTART.md           Fast setup and debugging
+  ARCHITECTURE.md         Technical deep dive
+  PROJECT_SUMMARY.md      Project overview
+  FILE_REFERENCE.md       File-by-file reference
+  CODE_STATS.txt          Code statistics
+
+================================================================================
+  DEPLOYMENT
+================================================================================
+
+  To Vercel:
+    $ vercel deploy
+    Then set ANTHROPIC_API_KEY in Vercel environment variables
+
+  To Other Platforms:
+    $ npm run build
+    $ npm start
+    Then set ANTHROPIC_API_KEY in your platform's env config
+
+================================================================================
+  SUPPORT & NEXT STEPS
+================================================================================
+
+  1. Read README.md for full feature documentation
+  2. Check ARCHITECTURE.md for technical details
+  3. Look at FILE_REFERENCE.md if you need to customize
+  4. Review src/lib/prompts.ts to understand coaching logic
+  5. Modify components in src/components/ as needed
+
+================================================================================
+  YOU'RE ALL SET!
+================================================================================
+
+  The Interview Prep website is ready to use. Start with:
+
+    $ npm run dev
+
+  Then open http://localhost:3000 in your browser.
+
+================================================================================
